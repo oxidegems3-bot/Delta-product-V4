@@ -1,0 +1,715 @@
+-- Ключ-система
+local VALID_KEY = "FertiTGK"
+
+local KeyGui = Instance.new("ScreenGui")
+KeyGui.Name = "KeyGui"
+KeyGui.Parent = game:GetService("CoreGui") or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+KeyGui.ResetOnSpawn = false
+
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Parent = KeyGui
+KeyFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+KeyFrame.Position = UDim2.new(0.5, -175, 0.5, -125)
+KeyFrame.Size = UDim2.new(0, 350, 0, 250)
+KeyFrame.Active = true
+KeyFrame.Draggable = true
+
+Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0, 12)
+
+local KeyStroke = Instance.new("UIStroke")
+KeyStroke.Color = Color3.fromRGB(252, 186, 3)
+KeyStroke.Thickness = 2
+KeyStroke.Parent = KeyFrame
+
+local KeyTitle = Instance.new("TextLabel")
+KeyTitle.Parent = KeyFrame
+KeyTitle.BackgroundTransparency = 1
+KeyTitle.Position = UDim2.new(0, 0, 0, 15)
+KeyTitle.Size = UDim2.new(1, 0, 0, 40)
+KeyTitle.Font = Enum.Font.SourceSansBold
+KeyTitle.Text = "ВВЕДИТЕ КЛЮЧ"
+KeyTitle.TextColor3 = Color3.fromRGB(252, 186, 3)
+KeyTitle.TextSize = 20
+
+local KeyInput = Instance.new("TextBox")
+KeyInput.Parent = KeyFrame
+KeyInput.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+KeyInput.Position = UDim2.new(0.1, 0, 0.35, 0)
+KeyInput.Size = UDim2.new(0.8, 0, 0, 45)
+KeyInput.Font = Enum.Font.SourceSansSemibold
+KeyInput.PlaceholderText = "Введите ключ..."
+KeyInput.Text = ""
+KeyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyInput.TextSize = 14
+
+Instance.new("UICorner", KeyInput).CornerRadius = UDim.new(0, 8)
+
+local KeyButton = Instance.new("TextButton")
+KeyButton.Parent = KeyFrame
+KeyButton.BackgroundColor3 = Color3.fromRGB(252, 186, 3)
+KeyButton.Position = UDim2.new(0.1, 0, 0.55, 0)
+KeyButton.Size = UDim2.new(0.8, 0, 0, 45)
+KeyButton.Font = Enum.Font.SourceSansBold
+KeyButton.Text = "АКТИВИРОВАТЬ"
+KeyButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+KeyButton.TextSize = 14
+
+Instance.new("UICorner", KeyButton).CornerRadius = UDim.new(0, 8)
+
+local KeyStatus = Instance.new("TextLabel")
+KeyStatus.Parent = KeyFrame
+KeyStatus.BackgroundTransparency = 1
+KeyStatus.Position = UDim2.new(0, 0, 0.8, 0)
+KeyStatus.Size = UDim2.new(1, 0, 0, 30)
+KeyStatus.Font = Enum.Font.SourceSansSemibold
+KeyStatus.Text = ""
+KeyStatus.TextColor3 = Color3.fromRGB(255, 85, 85)
+KeyStatus.TextSize = 12
+
+local function checkKey()
+    if KeyInput.Text == VALID_KEY then
+        KeyGui:Destroy()
+        loadMainScript()
+    else
+        KeyStatus.Text = "НЕВЕРНЫЙ КЛЮЧ!"
+        KeyInput.Text = ""
+        task.wait(2)
+        KeyStatus.Text = ""
+    end
+end
+
+KeyButton.MouseButton1Click:Connect(checkKey)
+KeyInput.FocusLost:Connect(function(enterPressed)
+    if enterPressed then checkKey() end
+end)
+
+function loadMainScript()
+    local ScreenGui = Instance.new("ScreenGui")
+    ScreenGui.Name = "DeltaMenu"
+    ScreenGui.Parent = game:GetService("CoreGui") or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+    ScreenGui.ResetOnSpawn = false
+
+    local MainFrame = Instance.new("Frame")
+    MainFrame.Parent = ScreenGui
+    MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+    MainFrame.Position = UDim2.new(0.5, -250, 0.5, -200)
+    MainFrame.Size = UDim2.new(0, 500, 0, 400)
+    MainFrame.Active = true
+    MainFrame.Draggable = true
+
+    Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 12)
+
+    local MainStroke = Instance.new("UIStroke")
+    MainStroke.Color = Color3.fromRGB(252, 186, 3)
+    MainStroke.Thickness = 2
+    MainStroke.Parent = MainFrame
+
+    local Title = Instance.new("TextLabel")
+    Title.Parent = MainFrame
+    Title.BackgroundTransparency = 1
+    Title.Position = UDim2.new(0, 0, 0, 10)
+    Title.Size = UDim2.new(1, 0, 0, 30)
+    Title.Font = Enum.Font.SourceSansBold
+    Title.Text = "DELTA FOV v8.6"
+    Title.TextColor3 = Color3.fromRGB(252, 186, 3)
+    Title.TextSize = 20
+
+    local TabContainer = Instance.new("Frame")
+    TabContainer.Parent = MainFrame
+    TabContainer.BackgroundTransparency = 1
+    TabContainer.Position = UDim2.new(0, 10, 0, 50)
+    TabContainer.Size = UDim2.new(0, 480, 0, 35)
+
+    local TabAimbot = Instance.new("TextButton")
+    local TabESP = Instance.new("TextButton")
+    local TabVisuals = Instance.new("TextButton")
+    local TabExits = Instance.new("TextButton")
+
+    local tabs = {TabAimbot, TabESP, TabVisuals, TabExits}
+    local tabNames = {"Aimbot", "ESP", "Visuals", "Exits"}
+
+    for i, tab in pairs(tabs) do
+        tab.Parent = TabContainer
+        tab.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+        tab.Position = UDim2.new(0, (i-1) * 120, 0, 0)
+        tab.Size = UDim2.new(0, 115, 0, 35)
+        tab.Font = Enum.Font.SourceSansBold
+        tab.Text = tabNames[i]
+        tab.TextColor3 = Color3.fromRGB(200, 200, 200)
+        tab.TextSize = 13
+        tab.AutoButtonColor = false
+        Instance.new("UICorner", tab).CornerRadius = UDim.new(0, 8)
+    end
+
+    local AimbotTab = Instance.new("Frame")
+    AimbotTab.Parent = MainFrame
+    AimbotTab.BackgroundTransparency = 1
+    AimbotTab.Position = UDim2.new(0, 10, 0, 95)
+    AimbotTab.Size = UDim2.new(0, 480, 0, 290)
+
+    local ESPTab = Instance.new("Frame")
+    ESPTab.Parent = MainFrame
+    ESPTab.BackgroundTransparency = 1
+    ESPTab.Position = UDim2.new(0, 10, 0, 95)
+    ESPTab.Size = UDim2.new(0, 480, 0, 290)
+    ESPTab.Visible = false
+
+    local VisualsTab = Instance.new("Frame")
+    VisualsTab.Parent = MainFrame
+    VisualsTab.BackgroundTransparency = 1
+    VisualsTab.Position = UDim2.new(0, 10, 0, 95)
+    VisualsTab.Size = UDim2.new(0, 480, 0, 290)
+    VisualsTab.Visible = false
+
+    local ExitsTab = Instance.new("Frame")
+    ExitsTab.Parent = MainFrame
+    ExitsTab.BackgroundTransparency = 1
+    ExitsTab.Position = UDim2.new(0, 10, 0, 95)
+    ExitsTab.Size = UDim2.new(0, 480, 0, 290)
+    ExitsTab.Visible = false
+
+    local currentTab = TabAimbot
+
+    local function switchTab(tab)
+        currentTab = tab
+        for _, t in pairs(tabs) do
+            if t == tab then
+                t.BackgroundColor3 = Color3.fromRGB(252, 186, 3)
+                t.TextColor3 = Color3.fromRGB(0, 0, 0)
+            else
+                t.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+                t.TextColor3 = Color3.fromRGB(200, 200, 200)
+            end
+        end
+        
+        AimbotTab.Visible = (tab == TabAimbot)
+        ESPTab.Visible = (tab == TabESP)
+        VisualsTab.Visible = (tab == TabVisuals)
+        ExitsTab.Visible = (tab == TabExits)
+    end
+
+    TabAimbot.MouseButton1Click:Connect(function() switchTab(TabAimbot) end)
+    TabESP.MouseButton1Click:Connect(function() switchTab(TabESP) end)
+    TabVisuals.MouseButton1Click:Connect(function() switchTab(TabVisuals) end)
+    TabExits.MouseButton1Click:Connect(function() switchTab(TabExits) end)
+
+    local function createToggle(parent, text, yPos)
+        local btn = Instance.new("TextButton")
+        btn.Parent = parent
+        btn.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+        btn.Position = UDim2.new(0, 10, 0, yPos)
+        btn.Size = UDim2.new(0, 220, 0, 35)
+        btn.Font = Enum.Font.SourceSansSemibold
+        btn.Text = text .. ": OFF"
+        btn.TextColor3 = Color3.fromRGB(255, 85, 85)
+        btn.TextSize = 12
+        btn.AutoButtonColor = false
+        btn.TextXAlignment = Enum.TextXAlignment.Left
+        Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+        return btn
+    end
+
+    local ToggleAimbot = createToggle(AimbotTab, "Aimbot", 10)
+    local ToggleTeamCheck = createToggle(AimbotTab, "Team Check", 55)
+
+    local DistLabel = Instance.new("TextLabel")
+    DistLabel.Parent = AimbotTab
+    DistLabel.BackgroundTransparency = 1
+    DistLabel.Position = UDim2.new(0, 10, 0, 105)
+    DistLabel.Size = UDim2.new(0, 150, 0, 25)
+    DistLabel.Font = Enum.Font.SourceSansBold
+    DistLabel.Text = "Aim Distance:"
+    DistLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    DistLabel.TextSize = 12
+    DistLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+    local DistValue = Instance.new("TextLabel")
+    DistValue.Parent = AimbotTab
+    DistValue.BackgroundTransparency = 1
+    DistValue.Position = UDim2.new(0, 160, 0, 105)
+    DistValue.Size = UDim2.new(0, 80, 0, 25)
+    DistValue.Font = Enum.Font.SourceSansBold
+    DistValue.Text = "500"
+    DistValue.TextColor3 = Color3.fromRGB(252, 186, 3)
+    DistValue.TextSize = 14
+
+    local DistMinus = Instance.new("TextButton")
+    DistMinus.Parent = AimbotTab
+    DistMinus.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+    DistMinus.Position = UDim2.new(0, 250, 0, 108)
+    DistMinus.Size = UDim2.new(0, 30, 0, 20)
+    DistMinus.Font = Enum.Font.SourceSansBold
+    DistMinus.Text = "-"
+    DistMinus.TextColor3 = Color3.fromRGB(252, 186, 3)
+    DistMinus.TextSize = 16
+    DistMinus.AutoButtonColor = false
+    Instance.new("UICorner", DistMinus).CornerRadius = UDim.new(0, 4)
+
+    local DistPlus = Instance.new("TextButton")
+    DistPlus.Parent = AimbotTab
+    DistPlus.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+    DistPlus.Position = UDim2.new(0, 290, 0, 108)
+    DistPlus.Size = UDim2.new(0, 30, 0, 20)
+    DistPlus.Font = Enum.Font.SourceSansBold
+    DistPlus.Text = "+"
+    DistPlus.TextColor3 = Color3.fromRGB(252, 186, 3)
+    DistPlus.TextSize = 16
+    DistPlus.AutoButtonColor = false
+    Instance.new("UICorner", DistPlus).CornerRadius = UDim.new(0, 4)
+
+    local ToggleESP = createToggle(ESPTab, "ESP", 10)
+    local ToggleBoxESP = createToggle(ESPTab, "Box ESP", 55)
+    local ToggleHealthBar = createToggle(ESPTab, "Health Bar", 100)
+    local ToggleTracers = createToggle(ESPTab, "Tracers", 145)
+
+    local ToggleLight = createToggle(VisualsTab, "Full Bright", 10)
+    local ToggleExitESP = createToggle(ExitsTab, "Exit ESP (5km)", 10)
+
+    local CloseButton = Instance.new("TextButton")
+    CloseButton.Parent = MainFrame
+    CloseButton.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+    CloseButton.Position = UDim2.new(1, -35, 0, 5)
+    CloseButton.Size = UDim2.new(0, 25, 0, 25)
+    CloseButton.Font = Enum.Font.SourceSansBold
+    CloseButton.Text = "X"
+    CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    CloseButton.TextSize = 14
+    CloseButton.AutoButtonColor = false
+    Instance.new("UICorner", CloseButton).CornerRadius = UDim.new(1, 0)
+
+    local OpenButton = Instance.new("TextButton")
+    OpenButton.Parent = ScreenGui
+    OpenButton.BackgroundColor3 = Color3.fromRGB(252, 186, 3)
+    OpenButton.Position = UDim2.new(0, 15, 0, 15)
+    OpenButton.Size = UDim2.new(0, 45, 0, 45)
+    OpenButton.Font = Enum.Font.SourceSansBold
+    OpenButton.Text = "MENU"
+    OpenButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+    OpenButton.TextSize = 10
+    OpenButton.Visible = false
+    Instance.new("UICorner", OpenButton).CornerRadius = UDim.new(1, 0)
+
+    CloseButton.MouseButton1Click:Connect(function()
+        MainFrame.Visible = false
+        OpenButton.Visible = true
+    end)
+
+    OpenButton.MouseButton1Click:Connect(function()
+        MainFrame.Visible = true
+        OpenButton.Visible = false
+    end)
+
+    local Camera = workspace.CurrentCamera
+    local LocalPlayer = game:GetService("Players").LocalPlayer
+    local RunService = game:GetService("RunService")
+    local Players = game:GetService("Players")
+    local Lighting = game:GetService("Lighting")
+
+    local aimbotActive = false
+    local espActive = false
+    local lightActive = false
+    local boxEspActive = false
+    local healthBarActive = false
+    local tracersActive = false
+    local teamCheckActive = false
+    local exitESPActive = false
+    local aimDistance = 500
+    local maxESPDistance = 3000
+    local maxExitDistance = 5000
+
+    local originalBrightness = Lighting.Brightness
+    local originalClockTime = Lighting.ClockTime
+    local originalAmbient = Lighting.Ambient
+    local originalOutdoorAmbient = Lighting.OutdoorAmbient
+    local originalFogColor = Lighting.FogColor
+    local originalFogEnd = Lighting.FogEnd
+    local originalExposure = Lighting.ExposureCompensation
+    local originalGlobalShadows = Lighting.GlobalShadows
+
+    local activeExitTags = {}
+
+    local function updateAimDistance(value)
+        aimDistance = math.clamp(aimDistance + value, 100, 5000)
+        DistValue.Text = tostring(aimDistance)
+    end
+
+    DistMinus.MouseButton1Click:Connect(function() updateAimDistance(-100) end)
+    DistPlus.MouseButton1Click:Connect(function() updateAimDistance(100) end)
+
+    local function isTeammate(player)
+        if not teamCheckActive then return false end
+        if player.Team and LocalPlayer.Team then
+            return player.Team == LocalPlayer.Team
+        end
+        return false
+    end
+
+    local function getClosestTarget()
+        if not LocalPlayer.Character or not LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            return nil
+        end
+        
+        local localPos = LocalPlayer.Character.HumanoidRootPart.Position
+        local closest = nil
+        local minDist = aimDistance
+        
+        for _, player in pairs(Players:GetPlayers()) do
+            if player ~= LocalPlayer and player.Character then
+                if not (teamCheckActive and isTeammate(player)) then
+                    local head = player.Character:FindFirstChild("Head")
+                    local hum = player.Character:FindFirstChild("Humanoid")
+                    
+                    if head and hum and hum.Health > 0 then
+                        local dist = (head.Position - localPos).Magnitude
+                        
+                        if dist <= minDist then
+                            closest = {
+                                head = head,
+                                distance = dist,
+                                player = player
+                            }
+                            minDist = dist
+                        end
+                    end
+                end
+            end
+        end
+        
+        return closest
+    end
+
+    local function getESPTargets()
+        local targets = {}
+        
+        for _, player in pairs(Players:GetPlayers()) do
+            if player ~= LocalPlayer and player.Character then
+                local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+                local hum = player.Character:FindFirstChild("Humanoid")
+                
+                if hrp and hum and hum.Health > 0 then
+                    table.insert(targets, {
+                        model = player.Character,
+                        name = player.Name,
+                        humanoid = hum,
+                        rootPart = hrp
+                    })
+                end
+            end
+        end
+        
+        return targets
+    end
+
+    local function createESP(targetData)
+        local billboard = Instance.new("BillboardGui")
+        billboard.Name = "DeltaESP"
+        billboard.Parent = targetData.model
+        billboard.Size = UDim2.new(0, 200, 0, 60)
+        billboard.StudsOffset = Vector3.new(0, 2.5, 0)
+        billboard.AlwaysOnTop = true
+        billboard.MaxDistance = maxESPDistance
+        
+        local nameLabel = Instance.new("TextLabel")
+        nameLabel.Parent = billboard
+        nameLabel.BackgroundTransparency = 1
+        nameLabel.Size = UDim2.new(1, 0, 0.4, 0)
+        nameLabel.Font = Enum.Font.SourceSansBold
+        nameLabel.Text = targetData.name
+        nameLabel.TextColor3 = Color3.fromRGB(252, 186, 3)
+        nameLabel.TextSize = 14
+        nameLabel.TextStrokeTransparency = 0.5
+        
+        local distLabel = Instance.new("TextLabel")
+        distLabel.Name = "DistLabel"
+        distLabel.Parent = billboard
+        distLabel.BackgroundTransparency = 1
+        distLabel.Position = UDim2.new(0, 0, 0.35, 0)
+        distLabel.Size = UDim2.new(1, 0, 0.3, 0)
+        distLabel.Font = Enum.Font.SourceSansSemibold
+        distLabel.Text = "0 m"
+        distLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        distLabel.TextSize = 12
+        distLabel.TextStrokeTransparency = 0.5
+        
+        local hpLabel = Instance.new("TextLabel")
+        hpLabel.Name = "HPLabel"
+        hpLabel.Parent = billboard
+        hpLabel.BackgroundTransparency = 1
+        hpLabel.Position = UDim2.new(0, 0, 0.65, 0)
+        hpLabel.Size = UDim2.new(1, 0, 0.3, 0)
+        hpLabel.Font = Enum.Font.SourceSansSemibold
+        hpLabel.Text = "HP: " .. math.floor(targetData.humanoid.Health)
+        hpLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+        hpLabel.TextSize = 11
+        hpLabel.TextStrokeTransparency = 0.5
+        
+        local highlight = Instance.new("Highlight")
+        highlight.Name = "DeltaHighlight"
+        highlight.Parent = targetData.model
+        highlight.FillColor = Color3.fromRGB(255, 50, 50)
+        highlight.FillTransparency = 0.5
+        highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+        highlight.OutlineTransparency = 0.3
+        
+        return billboard
+    end
+
+    local function clearESP()
+        for _, obj in pairs(workspace:GetChildren()) do
+            if obj:IsA("Model") then
+                if obj:FindFirstChild("DeltaESP") then obj.DeltaESP:Destroy() end
+                if obj:FindFirstChild("DeltaHighlight") then obj.DeltaHighlight:Destroy() end
+                if obj:FindFirstChild("DeltaBox") then obj.DeltaBox:Destroy() end
+            end
+        end
+        for _, obj in pairs(workspace:GetChildren()) do
+            if obj:IsA("Beam") and obj.Name:find("DeltaTracer") then
+                obj:Destroy()
+            end
+        end
+    end
+
+    local function clearExitESP()
+        for _, tag in ipairs(activeExitTags) do
+            if tag then tag:Destroy() end
+        end
+        activeExitTags = {}
+    end
+
+    local function createExitTag(object, name)
+        local Billboard = Instance.new("BillboardGui")
+        Billboard.Size = UDim2.new(0, 200, 0, 50)
+        Billboard.AlwaysOnTop = true
+        Billboard.Adornee = object
+        Billboard.Parent = ScreenGui
+        
+        local Label = Instance.new("TextLabel")
+        Label.Size = UDim2.new(1, 0, 1, 0)
+        Label.BackgroundTransparency = 1
+        Label.TextColor3 = Color3.fromRGB(0, 255, 100)
+        Label.TextSize = 14
+        Label.Font = Enum.Font.SourceSansBold
+        Label.Parent = Billboard
+
+        table.insert(activeExitTags, Billboard)
+
+        task.spawn(function()
+            while exitESPActive and object and object.Parent do
+                if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                    local distance = math.round((LocalPlayer.Character.HumanoidRootPart.Position - object.Position).Magnitude)
+                    if distance <= maxExitDistance then
+                        Billboard.Enabled = true
+                        Label.Text = string.format("EXIT\n%s\n%d m", name, distance)
+                    else
+                        Billboard.Enabled = false
+                    end
+                end
+                task.wait(1.5)
+            end
+        end)
+    end
+
+    local function updateExitESP()
+        clearExitESP()
+        if not exitESPActive then return end
+
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("BasePart") then
+                local objName = string.lower(obj.Name)
+                if string.find(objName, "extract") or string.find(objName, "exit") or string.find(objName, "evac") then
+                    createExitTag(obj, obj.Name)
+                end
+            end
+        end
+    end
+
+    local function enableLight()
+        Lighting.Brightness = 2
+        Lighting.ClockTime = 14
+        Lighting.FogEnd = 100000
+        Lighting.GlobalShadows = false
+        Lighting.OutdoorAmbient = Color3.fromRGB(180, 180, 180)
+        Lighting.Ambient = Color3.fromRGB(150, 150, 150)
+        Lighting.FogColor = Color3.fromRGB(200, 200, 200)
+        Lighting.ExposureCompensation = 0.5
+        
+        if Lighting:FindFirstChild("ColorCorrection") then
+            Lighting.ColorCorrection.Brightness = 0.15
+            Lighting.ColorCorrection.Contrast = 0
+            Lighting.ColorCorrection.Saturation = 0
+        end
+        
+        if Lighting:FindFirstChild("Blur") then
+            Lighting.Blur.Size = 0
+        end
+    end
+
+    local function disableLight()
+        Lighting.Brightness = originalBrightness
+        Lighting.ClockTime = originalClockTime
+        Lighting.FogEnd = originalFogEnd
+        Lighting.GlobalShadows = originalGlobalShadows
+        Lighting.OutdoorAmbient = originalOutdoorAmbient
+        Lighting.Ambient = originalAmbient
+        Lighting.FogColor = originalFogColor
+        Lighting.ExposureCompensation = originalExposure or 0
+        
+        if Lighting:FindFirstChild("ColorCorrection") then
+            Lighting.ColorCorrection.Brightness = 0
+            Lighting.ColorCorrection.Contrast = 0
+            Lighting.ColorCorrection.Saturation = 0
+        end
+    end
+
+    local function setupToggle(btn, getState, setState, onEnable, onDisable)
+        btn.MouseButton1Click:Connect(function()
+            local newState = not getState()
+            setState(newState)
+            
+            if newState then
+                btn.Text = btn.Text:gsub(": OFF", ": ON")
+                btn.TextColor3 = Color3.fromRGB(85, 255, 85)
+                if onEnable then onEnable() end
+            else
+                btn.Text = btn.Text:gsub(": ON", ": OFF")
+                btn.TextColor3 = Color3.fromRGB(255, 85, 85)
+                if onDisable then onDisable() end
+            end
+        end)
+    end
+
+    setupToggle(ToggleAimbot,
+        function() return aimbotActive end,
+        function(v) aimbotActive = v end
+    )
+
+    setupToggle(ToggleTeamCheck,
+        function() return teamCheckActive end,
+        function(v) teamCheckActive = v end
+    )
+
+    setupToggle(ToggleESP,
+        function() return espActive end,
+        function(v) espActive = v end,
+        nil,
+        function() clearESP() end
+    )
+
+    setupToggle(ToggleBoxESP,
+        function() return boxEspActive end,
+        function(v) boxEspActive = v end
+    )
+
+    setupToggle(ToggleHealthBar,
+        function() return healthBarActive end,
+        function(v) healthBarActive = v end
+    )
+
+    setupToggle(ToggleTracers,
+        function() return tracersActive end,
+        function(v) tracersActive = v end
+    )
+
+    setupToggle(ToggleLight,
+        function() return lightActive end,
+        function(v) lightActive = v end,
+        function() enableLight() end,
+        function() disableLight() end
+    )
+
+    setupToggle(ToggleExitESP,
+        function() return exitESPActive end,
+        function(v) exitESPActive = v end,
+        function() updateExitESP() end,
+        function() clearExitESP() end
+    )
+
+    workspace.DescendantAdded:Connect(function(descendant)
+        if exitESPActive and descendant:IsA("BasePart") then
+            local objName = string.lower(descendant.Name)
+            if string.find(objName, "extract") or string.find(objName, "exit") or string.find(objName, "evac") then
+                createExitTag(descendant, descendant.Name)
+            end
+        end
+    end)
+
+    switchTab(TabAimbot)
+
+    -- Аимбот
+    RunService.RenderStepped:Connect(function(deltaTime)
+        if not aimbotActive then return end
+        
+        local target = getClosestTarget()
+        if not target then return end
+        
+        if Camera and target.head then
+            local camPos = Camera.CFrame.Position
+            local lookAt = CFrame.lookAt(camPos, target.head.Position)
+            Camera.CFrame = Camera.CFrame:Lerp(lookAt, 0.3)
+        end
+    end)
+
+    -- ESP обновление
+    task.spawn(function()
+        while task.wait(0.1) do
+            if espActive then
+                local targets = getESPTargets()
+                
+                for _, target in pairs(targets) do
+                    if not target.model:FindFirstChild("DeltaESP") then
+                        createESP(target)
+                    else
+                        local billboard = target.model:FindFirstChild("DeltaESP")
+                        local distLabel = billboard:FindFirstChild("DistLabel")
+                        if distLabel then
+                            local dist = 0
+                            if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                                dist = (target.rootPart.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude
+                            end
+                            distLabel.Text = string.format("%.0f m", dist)
+                        end
+                        
+                        local hpLabel = billboard:FindFirstChild("HPLabel")
+                        if hpLabel then
+                            hpLabel.Text = "HP: " .. math.floor(target.humanoid.Health)
+                        end
+                    end
+                    
+                    if boxEspActive and not target.model:FindFirstChild("DeltaBox") then
+                        local box = Instance.new("SelectionBox")
+                        box.Name = "DeltaBox"
+                        box.Parent = target.model
+                        box.Adornee = target.model
+                        box.Color3 = Color3.fromRGB(252, 186, 3)
+                        box.LineThickness = 0.02
+                        box.Transparency = 0.3
+                    end
+                    
+                    if tracersActive and not workspace:FindFirstChild("DeltaTracer_" .. target.model.Name) then
+                        local tracer = Instance.new("Beam")
+                        tracer.Name = "DeltaTracer_" .. target.model.Name
+                        tracer.Parent = workspace
+                        
+                        local a0 = Instance.new("Attachment")
+                        a0.Parent = LocalPlayer.Character and (LocalPlayer.Character:FindFirstChild("HumanoidRootPart") or LocalPlayer.Character:FindFirstChild("Head"))
+                        
+                        local a1 = Instance.new("Attachment")
+                        a1.Parent = target.rootPart
+                        
+                        tracer.Attachment0 = a0
+                        tracer.Attachment1 = a1
+                        tracer.Color = ColorSequence.new(Color3.fromRGB(252, 186, 3))
+                        tracer.Transparency = NumberSequence.new(0.5)
+                        tracer.Width0 = 0.05
+                        tracer.Width1 = 0.05
+                    end
+                end
+            end
+        end
+    end)
+
+    LocalPlayer.CharacterRemoving:Connect(function()
+        clearESP()
+        if lightActive then disableLight() end
+    end)
+end
